@@ -206,7 +206,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
       <div class="rule-row"><span>Draw (group stage)</span><span class="rule-pts">+1</span></div>
       <div class="rule-row"><span>Advance to knockouts</span><span class="rule-pts">+5</span></div>
       <div class="rule-row"><span>Win (knockout round)</span><span class="rule-pts">+5</span></div>
-      <div class="rule-row"><span>Win (in ET or Pens)</span><span class="rule-pts">+1</span></div>
+      <div class="rule-row"><span>Win (in PKs)</span><span class="rule-pts">+1</span></div>
       <div class="rule-row"><span>Win the championship</span><span class="rule-pts">+10</span></div>
     </div>
   </div>
@@ -545,9 +545,12 @@ function computeMatchPointsMap(completed){
       // their first -- regardless of whether they win or lose it.
       if(!advanced.has(home)){ advanced.add(home); homePts += 5; }
       if(!advanced.has(away)){ advanced.add(away); awayPts += 5; }
-      // Win bonus (+5) + ET/PK bonus (+1 for winning beyond 90 min)
-      if(homeWin){ homePts += 5; if(isPK||isET) homePts += 1; }
-      else if(awayWin){ awayPts += 5; if(isPK||isET) awayPts += 1; }
+      // Win bonus (+5) + PK bonus (+1 for winning on penalties only).
+      // FIFA counts extra time goals as part of the official score, same
+      // as regulation. Penalties are the only outcome scored differently,
+      // so the +1 bonus should never apply to an ET win.
+      if(homeWin){ homePts += 5; if(isPK) homePts += 1; }
+      else if(awayWin){ awayPts += 5; if(isPK) awayPts += 1; }
       // Championship bonus
       if(round==='final'){
         if(homeWin) homePts += 10;
