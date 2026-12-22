@@ -168,16 +168,16 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     <div class="live-dot"></div>
     <span class="last-updated" id="lastUpdated">Loading...</span>
     <div style="display:flex;gap:4px;background:var(--panel2);padding:3px;border-radius:8px;">
-        <button class="nav-btn active" id="navMain" onclick="showView('main')">Live</button>
+        <button class="nav-btn" id="navMain" onclick="showView('main')">Live</button>
         <button class="nav-btn" id="navHistory" onclick="showView('history')">History</button>
-        <button class="nav-btn" id="navBracket" onclick="showView('bracket')">Bracket</button>
+        <button class="nav-btn active" id="navBracket" onclick="showView('bracket')">Bracket</button>
       </div>
       <button class="refresh-btn" onclick="location.reload()">Refresh</button>
   </div>
 </div>
 
 
-<div class="dashboard">
+<div class="dashboard" style="display:none">
 
   <div class="left-col">
     <div class="leader-card" id="leaderCard">
@@ -233,7 +233,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 </div>
 
 <!-- BRACKET VIEW -->
-<div id="bracketView" style="display:none;max-width:2300px;margin:0 auto;padding:1.5rem;">
+<div id="bracketView" style="display:block;max-width:2300px;margin:0 auto;padding:1.5rem;">
   <div id="bracketContent"></div>
 </div>
 
@@ -854,7 +854,7 @@ function renderBreakdown(teamPts){
   }).join("");
 }
 
-let currentView = 'main';
+let currentView = 'bracket'; // the tab people land on; matches the nav and view styles in the HTML above
 
 function showView(view){
   const main    = document.querySelector('.dashboard');
